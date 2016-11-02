@@ -30,8 +30,8 @@
 *Our geometry will mainly based on a ratio system, we setup the radius of the coil, then the center to center space, overlapping space, etc. , will all be a ratio times this coil radius. Specificly*:
 + ####Geometry:
 
-  - **geoR**: *double*radius of coil pair, assume the same radius for all coils at this moment. e.g. geoR = 5E-2 [m] 
-  - **geoDist**: *double*Anti-Helmholtz coil pair center to center distance, e.g. geoDist = geoAspectRatio * geoR
+  - **geoR**: *double* radius of coil pair, assume the same radius for all coils at this moment. e.g. geoR = 5E-2 [m] 
+  - **geoDist**: *double* Anti-Helmholtz coil pair center to center distance, e.g. geoDist = geoAspectRatio * geoR
   - **geoAspectRatio**: *double* ratio of centerDist/coilR, e.g. geoRatio = 2 
   - **geoLapRatio**: *double* overlapping distance between neighboring coil pairs, this is counting from the end of the previous coil, go backward with distance geoLap, e.g.  |  /  |   / , (\, | each stands for a trap coils),in this case, geoLapRatio = 0.5 
 
