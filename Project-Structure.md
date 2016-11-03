@@ -32,10 +32,21 @@
 
   - **geoR**: *double* radius of coil pair, assume the same radius for all coils at this moment. e.g. geoR = 5E-2 [m] 
   - **geoDist**: *double* Anti-Helmholtz coil pair center to center distance, e.g. geoDist = geoAspectRatio * geoR
-  - **geoAspectRatio**: *double* ratio of centerDist/coilR, e.g. geoRatio = 2 
+  - **geoAspectRatio**: *double* ratio of centertocenterDist/geoR, e.g. geoRatio = 2 
+  - **geoWindings**: *integer* the windings of coil, at first stage we just assume all traps have the same windings.
   - **geoOverlapRatio**: *double* overlapping distance between neighboring coil pairs, this is counting from the end of the previous coil, go backward with distance geoLap, e.g.  |  /  |   / , (\, | each stands for a trap coils),in this case, geoOverlapRatio = 0.5 
 
++ ####Properties:
+  - **totTraps**: *integer* the total number of trap to be simulated
+  - **tPeriod**: *double* the period of a single current pulse, e.g. 50us (50us = 50 x 10 ^-6 s) 
+  - **zStep**: *double* the spatial step used to calculate magnetic field at different position, it's spatial resolution of simulation) , better to set as a ratio to geoR.
+  - **tStep**: *double* the time step used to calculate magnetic field at different time, it's time resolution of simulation) , better to set as a ratio to tPeriod.
+  - **maxI**: *double* the peak current value in amperes. 
+
++ ####Classes
+  - **traps**: *class*  where we have geometry info and field info for traps
+
 + ####Functions
-  - **double genField(z, geoR, geoAspectRatio)** : z(*double*) is the relative position relative to the back coil to calculate magnetic fields. return(*double* B)
+  - **double calField(z, geoR, geoAspectRatio)** : z(*double*) is the relative position relative to the back coil to calculate magnetic fields. return(*double* B)
   - **double findFieldMin(field)** : return(*double* minPos, *double* minB) 
   - **double findFieldMax(field)** : return(*double* maxPos, *double* maxB) 
