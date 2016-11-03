@@ -33,7 +33,7 @@
   - **geoR**: *double* radius of coil pair, assume the same radius for all coils at this moment. e.g. geoR = 5E-2 [m] 
   - **geoDist**: *double* Anti-Helmholtz coil pair center to center distance, e.g. geoDist = geoAspectRatio * geoR
   - **geoAspectRatio**: *double* ratio of centerDist/coilR, e.g. geoRatio = 2 
-  - **geoLapRatio**: *double* overlapping distance between neighboring coil pairs, this is counting from the end of the previous coil, go backward with distance geoLap, e.g.  |  /  |   / , (\, | each stands for a trap coils),in this case, geoLapRatio = 0.5 
+  - **geoOverlapRatio**: *double* overlapping distance between neighboring coil pairs, this is counting from the end of the previous coil, go backward with distance geoLap, e.g.  |  /  |   / , (\, | each stands for a trap coils),in this case, geoOverlapRatio = 0.5 
 
 + ####Functions
   - **double genField(z, geoR, geoAspectRatio)** : z(*double*) is the relative position relative to the back coil to calculate magnetic fields. return(*double* B)
